@@ -1,8 +1,0 @@
-{
-  "/not-found": "app/not-found.js",
-  "/events/[id]/page": "app/events/[id]/page.js",
-  "/events/[id]/edit/page": "app/events/[id]/edit/page.js",
-  "/events/create/page": "app/events/create/page.js",
-  "/page": "app/page.js",
-  "/auth/register/page": "app/auth/register/page.js"
-}
