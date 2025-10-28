@@ -1,0 +1,274 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&display=swap');
+
+@layer base {
+  * {
+    @apply border-punk-neon;
+  }
+  
+  body {
+    @apply bg-punk-black text-white font-punk;
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(0, 255, 0, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.05) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(255, 255, 0, 0.03) 0%, transparent 50%);
+    background-attachment: fixed;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-punk font-bold;
+    text-shadow: 2px 2px 0px rgba(0, 255, 0, 0.3);
+  }
+  
+  h1 {
+    @apply text-punk-6xl font-punk-alt;
+    text-shadow: 3px 3px 0px rgba(0, 255, 0, 0.5), 6px 6px 0px rgba(255, 0, 128, 0.3);
+  }
+  
+  h2 {
+    @apply text-punk-4xl font-punk-alt;
+    text-shadow: 2px 2px 0px rgba(255, 0, 128, 0.4);
+  }
+  
+  h3 {
+    @apply text-punk-2xl font-punk-alt;
+    text-shadow: 1px 1px 0px rgba(255, 255, 0, 0.4);
+  }
+}
+
+@layer components {
+  .punk-button {
+    @apply bg-punk-neon text-punk-black font-bold py-3 px-6 rounded-none border-2 border-punk-neon hover:bg-punk-black hover:text-punk-neon transition-all duration-200 transform hover:scale-105 hover:shadow-punk-neon active:scale-95;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .punk-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+  
+  .punk-button:hover::before {
+    left: 100%;
+  }
+  
+  .punk-button-secondary {
+    @apply bg-punk-pink text-punk-black font-bold py-3 px-6 rounded-none border-2 border-punk-pink hover:bg-punk-black hover:text-punk-pink transition-all duration-200 transform hover:scale-105 hover:shadow-punk-pink active:scale-95;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  
+  .punk-button-danger {
+    @apply bg-punk-red text-white font-bold py-3 px-6 rounded-none border-2 border-punk-red hover:bg-punk-black hover:text-punk-red transition-all duration-200 transform hover:scale-105 hover:shadow-punk-red active:scale-95;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  
+  .punk-input {
+    @apply bg-punk-black border-2 border-punk-neon text-white px-4 py-3 rounded-none focus:outline-none focus:border-punk-pink focus:shadow-punk-pink transition-all duration-200;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+  }
+  
+  .punk-input:focus {
+    @apply animate-punk-glow;
+  }
+  
+  .punk-select {
+    @apply bg-punk-black border-2 border-punk-neon text-white px-4 py-3 rounded-none focus:outline-none focus:border-punk-pink focus:shadow-punk-pink transition-all duration-200;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+  }
+  
+  .punk-textarea {
+    @apply bg-punk-black border-2 border-punk-neon text-white px-4 py-3 rounded-none focus:outline-none focus:border-punk-pink focus:shadow-punk-pink transition-all duration-200 resize-none;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    letter-spacing: 0.05em;
+  }
+  
+  .punk-card {
+    @apply bg-punk-black border-2 border-punk-neon rounded-none p-6 relative;
+    box-shadow: 
+      0 0 0 1px rgba(0, 255, 0, 0.2),
+      inset 0 0 0 1px rgba(0, 255, 0, 0.1);
+  }
+  
+  .punk-card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #00ff00, #ff0080, #ffff00, #8000ff, #00ff00);
+    border-radius: 2px;
+    z-index: -1;
+    opacity: 0.3;
+  }
+  
+  .punk-card-header {
+    @apply border-b-2 border-punk-pink pb-4 mb-6;
+  }
+  
+  .punk-card-title {
+    @apply text-punk-3xl font-punk-alt text-punk-neon;
+    text-shadow: 2px 2px 0px rgba(255, 0, 128, 0.5);
+  }
+  
+  .punk-label {
+    @apply block text-punk-yellow text-punk-sm font-bold mb-2 uppercase;
+    font-family: 'Press Start 2P', monospace;
+    letter-spacing: 0.1em;
+  }
+  
+  .punk-badge {
+    @apply inline-block px-3 py-1 text-punk-xs font-bold uppercase rounded-none border;
+    font-family: 'Press Start 2P', monospace;
+    letter-spacing: 0.1em;
+  }
+  
+  .punk-badge-free {
+    @apply bg-punk-neon text-punk-black border-punk-neon;
+  }
+  
+  .punk-badge-paid {
+    @apply bg-punk-pink text-punk-black border-punk-pink;
+  }
+  
+  .punk-badge-past {
+    @apply bg-punk-red text-white border-punk-red;
+  }
+  
+  .punk-badge-upcoming {
+    @apply bg-punk-yellow text-punk-black border-punk-yellow;
+  }
+  
+  .punk-divider {
+    @apply border-t-2 border-punk-pink my-6;
+    position: relative;
+  }
+  
+  .punk-divider::after {
+    content: '⚡';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #000000;
+    padding: 0 8px;
+    color: #ff0080;
+    font-size: 1.2rem;
+  }
+  
+  .punk-glow {
+    @apply animate-punk-glow;
+  }
+  
+  .punk-shake {
+    @apply animate-punk-shake;
+  }
+  
+  .punk-pulse {
+    @apply animate-punk-pulse;
+  }
+  
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .punk-scrollbar::-webkit-scrollbar {
+    width: 8px;
+  }
+  
+  .punk-scrollbar::-webkit-scrollbar-track {
+    background: #000000;
+    border: 1px solid #00ff00;
+  }
+  
+  .punk-scrollbar::-webkit-scrollbar-thumb {
+    background: #00ff00;
+    border: 1px solid #000000;
+  }
+  
+  .punk-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #00ff41;
+  }
+
+  /* Radio button styles */
+  .punk-radio {
+    @apply appearance-none w-4 h-4 border-2 border-punk-neon bg-punk-black rounded-none;
+    position: relative;
+  }
+
+  .punk-radio:checked {
+    @apply bg-punk-neon;
+  }
+
+  .punk-radio:checked::after {
+    content: '✓';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #000000;
+    font-weight: bold;
+    font-size: 0.75rem;
+  }
+
+  /* Enhanced input styles for search */
+  .punk-input:focus {
+    @apply ring-2 ring-punk-neon border-punk-pink;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+  }
+
+  .punk-select:focus {
+    @apply ring-2 ring-punk-neon border-punk-pink;
+    box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+  }
+
+  /* Search filter animations */
+  .search-filter-enter {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  .search-filter-enter-active {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 300ms, transform 300ms;
+  }
+
+  .search-filter-exit {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .search-filter-exit-active {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity 300ms, transform 300ms;
+  }
+}
